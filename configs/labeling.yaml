@@ -1,0 +1,93 @@
+labeling:
+  version: "1.0"
+
+weak_labels:
+  subtitle_keywords:
+    violence:
+      high: ["kill", "murder", "blood", "shoot", "stab", "death"]
+      medium: ["fight", "punch", "hit", "attack", "weapon"]
+      low: ["argue", "shout", "threaten", "anger"]
+    intimacy:
+      high: ["sex", "naked", "nude"]
+      medium: ["kiss", "embrace", "romantic", "love scene"]
+      low: ["flirt", "date", "attraction"]
+    profanity:
+      keywords: ["fuck", "shit", "damn", "hell", "ass", "bitch"]
+
+  metadata_priors:
+    genre_to_tone:
+      horror: ["dark", "tense", "suspenseful"]
+      comedy: ["humorous", "lighthearted", "witty"]
+      drama: ["emotional", "serious", "contemplative"]
+      action: ["exciting", "intense", "fast_paced"]
+      romance: ["romantic", "tender", "passionate"]
+      thriller: ["suspenseful", "tense", "mysterious"]
+      documentary: ["informative", "contemplative", "serious"]
+      animation: ["imaginative", "colorful", "playful"]
+
+    maturity_to_violence:
+      "TV-Y": "none"
+      "TV-Y7": "mild_cartoon"
+      "TV-G": "minimal"
+      "TV-PG": "mild"
+      "TV-14": "moderate"
+      "TV-MA": "high"
+      "G": "minimal"
+      "PG": "mild"
+      "PG-13": "moderate"
+      "R": "high"
+      "NC-17": "extreme"
+
+vlm_prelabeling:
+  model: "gpt-4o"
+  fallback_model: "llava-v1.6-34b"
+  max_frames_per_scene: 4
+  temperature: 0.1
+  max_tokens: 1024
+
+  prompt_template: |
+    You are an expert editorial content tagger. Analyze the following scene from a {genre} {content_type}.
+
+    Scene context:
+    - Title: {title}
+    - Scene number: {scene_number} of {total_scenes}
+    - Duration: {duration_sec}s
+    - Subtitles: {subtitles}
+
+    Assign tags from the following taxonomy categories. For each tag, provide a confidence score (0.0-1.0).
+    Only assign tags you are confident about (>= 0.5).
+
+    Categories:
+    {taxonomy_categories}
+
+    Respond in JSON format:
+    {{"tags": [{{"category": "...", "tag": "...", "confidence": 0.0}}]}}
+
+  confidence_threshold: 0.6
+  human_review_threshold: 0.4
+
+active_learning:
+  strategy: "uncertainty_diversity"
+  uncertainty_method: "entropy"
+  diversity_method: "coreset"
+  budget_per_round: 500
+  min_confidence_for_auto: 0.9
+  max_uncertainty_for_skip: 0.1
+  retraining_trigger_count: 2000
+
+disagreement:
+  min_annotators: 3
+  agreement_method: "krippendorff_alpha"
+  disagreement_threshold: 0.4
+  subjective_tags:
+    - "emotional_tone.*"
+    - "pace_intensity.*"
+    - "audience_descriptors.*"
+  store_all_annotations: true
+
+calibration:
+  regions: ["us", "uk", "latam", "europe_west", "europe_east", "japan", "korea", "india", "sea"]
+  samples_per_region: 200
+  recalibration_interval_days: 90
+  drift_detection_method: "psi"
+  drift_threshold: 0.15

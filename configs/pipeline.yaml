@@ -1,0 +1,78 @@
+pipeline:
+  name: multimodal_content_tagging
+  version: "0.1.0"
+
+ingestion:
+  video:
+    sampling_strategies:
+      - name: uniform
+        fps: 1.0
+      - name: keyframe
+        method: "scenedetect"
+      - name: shot_midpoint
+        method: "midpoint"
+    max_resolution: 720
+    output_format: "tensor"
+
+  audio:
+    extract_original: true
+    extract_dubbed: true
+    asr_model: "openai/whisper-large-v3"
+    asr_languages: ["en", "es", "fr", "de", "ja", "ko", "pt", "hi"]
+    feature_types: ["mel_spectrogram", "mfcc"]
+    segment_type: "scene_aligned"
+
+  text:
+    subtitle_formats: ["srt", "vtt"]
+    ocr_engine: "easyocr"
+    ocr_languages: ["en", "es", "fr", "de", "ja", "ko"]
+    ocr_confidence_threshold: 0.5
+    align_to_scenes: true
+
+  metadata:
+    required_fields: ["title_id", "genre", "maturity_rating"]
+    optional_fields: ["synopsis", "logline", "cast", "director", "release_year", "runtime_min"]
+    schema_version: "1.0"
+
+scene_segmentation:
+  detector: "pyscenedetect"
+  method: "content_aware"
+  threshold: 27.0
+  min_scene_length_sec: 2.0
+  merge_short_scenes: true
+  merge_threshold_sec: 3.0
+
+feature_extraction:
+  parallel: true
+  max_workers: 4
+  cache_features: true
+  cache_dir: "./cache/features"
+
+serving:
+  api:
+    host: "0.0.0.0"
+    port: 8000
+    workers: 4
+    timeout_sec: 120
+
+  batch:
+    max_batch_size: 32
+    priority_queue: true
+    near_launch_priority_hours: 72
+
+  fallback:
+    enabled: true
+    model: "text_metadata_only"
+    sla_timeout_sec: 10
+
+  policy_gate:
+    sensitive_tags: ["violence_level", "intimacy_level", "policy_risk"]
+    human_review_threshold: 0.7
+    auto_approve_threshold: 0.95
+    block_threshold: 0.3
+
+retrieval:
+  index_type: "faiss_ivfpq"
+  embedding_dim: 768
+  num_neighbors: 10
+  rebuild_interval_hours: 24

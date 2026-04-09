@@ -1,0 +1,254 @@
+taxonomy:
+  version: "1.0.0"
+  description: "Hierarchical tag taxonomy for multimodal content tagging"
+
+  domains:
+    emotional_tone:
+      description: "The dominant emotional quality conveyed by the scene"
+      categories:
+        positive:
+          tags:
+            joyful:
+              description: "Characters express happiness, laughter, celebration"
+              guidelines:
+                examples: ["birthday party scene", "reunion with loved one", "winning a competition"]
+                counterexamples: ["sarcastic laughter", "nervous celebration before danger"]
+              sensitivity: low
+            hopeful:
+              description: "Scene conveys optimism or anticipation of positive outcomes"
+              guidelines:
+                examples: ["sunrise after long night", "character making recovery plan"]
+                counterexamples: ["false hope set up before twist", "delusional optimism"]
+              sensitivity: low
+            humorous:
+              description: "Intentionally comedic moment producing laughter"
+              guidelines:
+                examples: ["slapstick physical comedy", "witty dialogue exchange", "situational irony played for laughs"]
+                counterexamples: ["unintentionally awkward scene", "dark humor about death"]
+              sensitivity: low
+            tender:
+              description: "Warm, gentle emotional exchange between characters"
+              guidelines:
+                examples: ["parent comforting child", "quiet moment of affection", "caring gesture"]
+                counterexamples: ["manipulative affection", "pity disguised as tenderness"]
+              sensitivity: low
+            triumphant:
+              description: "Victory, achievement, or overcoming adversity"
+              guidelines:
+                examples: ["hero defeats villain", "team wins championship", "escaping captivity"]
+                counterexamples: ["villain celebrating", "pyrrhic victory"]
+              sensitivity: low
+        negative:
+          tags:
+            tense:
+              description: "Elevated stress or anxiety without direct threat shown"
+              guidelines:
+                examples: ["waiting for test results", "hiding from someone searching", "ticking clock scenario"]
+                counterexamples: ["active chase scene (use 'suspenseful')", "explicit violence (use 'violent_threat')"]
+              sensitivity: low
+            suspenseful:
+              description: "Audience anticipates imminent danger or revelation"
+              guidelines:
+                examples: ["character approaching dark room", "bomb countdown", "detective about to reveal killer"]
+                counterexamples: ["general unease without specific anticipated event", "post-event shock"]
+              sensitivity: low
+            melancholic:
+              description: "Pervading sadness, loss, or nostalgia"
+              guidelines:
+                examples: ["funeral scene", "character reflecting on lost relationship", "abandoned childhood home"]
+                counterexamples: ["brief moment of sadness in otherwise upbeat scene"]
+              sensitivity: low
+            fearful:
+              description: "Characters or audience experience fear or dread"
+              guidelines:
+                examples: ["horror reveal", "character fleeing danger", "nightmare sequence"]
+                counterexamples: ["jump scare without sustained fear", "comedic fright"]
+              sensitivity: low
+            angry:
+              description: "Dominant emotion is rage, frustration, or indignation"
+              guidelines:
+                examples: ["heated argument", "character destroying objects", "confrontation scene"]
+                counterexamples: ["mild annoyance", "controlled disappointment"]
+              sensitivity: low
+        neutral:
+          tags:
+            contemplative:
+              description: "Quiet, reflective scene inviting thought"
+              guidelines:
+                examples: ["character staring out window", "long landscape shot", "meditation scene"]
+                counterexamples: ["character planning next action (use 'strategic')"]
+              sensitivity: low
+            matter_of_fact:
+              description: "Informational or procedural scene without strong emotional charge"
+              guidelines:
+                examples: ["news broadcast", "documentary exposition", "establishing shot of location"]
+                counterexamples: ["emotionally charged testimony"]
+              sensitivity: low
+
+    pace_intensity:
+      description: "Rhythm and energy level of the scene"
+      categories:
+        pace:
+          tags:
+            slow:
+              description: "Deliberate, drawn-out pacing with long takes"
+              guidelines:
+                examples: ["lingering landscape shots", "extended dialogue with pauses", "slow-motion sequence"]
+                counterexamples: ["brief quiet moment between action scenes"]
+              sensitivity: low
+            moderate:
+              description: "Balanced rhythm, neither rushed nor lingering"
+              guidelines:
+                examples: ["standard dialogue scene", "walking and talking", "montage at normal speed"]
+                counterexamples: []
+              sensitivity: low
+            fast:
+              description: "Quick cuts, rapid dialogue, or energetic movement"
+              guidelines:
+                examples: ["car chase", "rapid-fire argument", "action montage"]
+                counterexamples: ["shaky camera that appears fast but is actually slow"]
+              sensitivity: low
+        intensity:
+          tags:
+            calm:
+              description: "Low energy, peaceful atmosphere"
+              guidelines:
+                examples: ["morning coffee scene", "nature documentary wide shot"]
+                counterexamples: ["calm before the storm (tag both calm and tense)"]
+              sensitivity: low
+            moderate_intensity:
+              description: "Engaged but not overwhelming"
+              guidelines:
+                examples: ["heated discussion", "sports practice", "investigation scene"]
+                counterexamples: []
+              sensitivity: low
+            high_intensity:
+              description: "Peak energy, maximum engagement"
+              guidelines:
+                examples: ["climactic battle", "intense chase", "emotional breakdown"]
+                counterexamples: ["loud but monotonous background noise"]
+              sensitivity: low
+
+    setting_time_period:
+      description: "Where and when the scene takes place"
+      categories:
+        location_type:
+          tags:
+            urban: { description: "City or town setting", guidelines: { examples: ["skyscraper office", "city street", "subway"], counterexamples: ["suburban house"] }, sensitivity: low }
+            suburban: { description: "Residential neighborhood setting", guidelines: { examples: ["house with yard", "school", "strip mall"], counterexamples: ["downtown apartment"] }, sensitivity: low }
+            rural: { description: "Countryside or small town", guidelines: { examples: ["farm", "small-town diner", "country road"], counterexamples: ["rural town that looks urban"] }, sensitivity: low }
+            wilderness: { description: "Natural setting with no built environment", guidelines: { examples: ["forest", "desert", "ocean", "mountain"], counterexamples: ["park in a city"] }, sensitivity: low }
+            interior: { description: "Indoor scene", guidelines: { examples: ["living room", "office", "restaurant interior"], counterexamples: [] }, sensitivity: low }
+            exterior: { description: "Outdoor scene", guidelines: { examples: ["street", "garden", "rooftop"], counterexamples: [] }, sensitivity: low }
+            fantastical: { description: "Fictional or impossible setting", guidelines: { examples: ["alien planet", "magical realm", "inside a dream"], counterexamples: ["exotic but real location"] }, sensitivity: low }
+        time_period:
+          tags:
+            contemporary: { description: "Present-day setting (roughly 2000-present)", guidelines: { examples: ["modern smartphone visible", "current fashion", "contemporary cars"], counterexamples: [] }, sensitivity: low }
+            historical_pre_1900: { description: "Set before 1900", guidelines: { examples: ["medieval castle", "Victorian London", "ancient Rome"], counterexamples: [] }, sensitivity: low }
+            historical_1900_2000: { description: "20th century setting", guidelines: { examples: ["WWII battlefield", "1960s suburbia", "1980s arcade"], counterexamples: [] }, sensitivity: low }
+            futuristic: { description: "Set in the future", guidelines: { examples: ["space station", "dystopian city", "advanced technology"], counterexamples: ["near-future that looks contemporary"] }, sensitivity: low }
+            ambiguous_time: { description: "Time period is unclear or deliberately obscured", guidelines: { examples: ["fairy tale setting", "abstract environment"], counterexamples: [] }, sensitivity: low }
+        time_of_day:
+          tags:
+            day: { description: "Daytime lighting", guidelines: { examples: ["sunlit exterior", "bright office"], counterexamples: ["artificially lit to look like day"] }, sensitivity: low }
+            night: { description: "Nighttime setting", guidelines: { examples: ["dark street with streetlights", "moonlit scene"], counterexamples: ["dark interior during day"] }, sensitivity: low }
+            dawn_dusk: { description: "Transitional lighting", guidelines: { examples: ["sunrise scene", "golden hour exterior"], counterexamples: [] }, sensitivity: low }
+
+    character_relationships:
+      description: "Interpersonal dynamics visible in the scene"
+      categories:
+        dynamics:
+          tags:
+            romantic: { description: "Romantic connection between characters", guidelines: { examples: ["couple on a date", "love confession", "longing glances"], counterexamples: ["platonic affection misread as romantic"] }, sensitivity: low }
+            familial: { description: "Family relationship dynamics", guidelines: { examples: ["parent-child interaction", "sibling rivalry", "family dinner"], counterexamples: ["found family (use friendship or mentorship)"] }, sensitivity: low }
+            friendship: { description: "Platonic friendship dynamics", guidelines: { examples: ["friends hanging out", "loyalty in crisis", "friendly banter"], counterexamples: ["coworkers with no personal bond"] }, sensitivity: low }
+            adversarial: { description: "Conflict or opposition between characters", guidelines: { examples: ["hero vs villain confrontation", "rivals competing", "betrayal scene"], counterexamples: ["friendly competition"] }, sensitivity: low }
+            mentorship: { description: "Teacher-student or guide-protege relationship", guidelines: { examples: ["training montage", "wisdom imparted", "master and apprentice"], counterexamples: ["boss giving orders (use professional)"] }, sensitivity: low }
+            professional: { description: "Workplace or duty-based interactions", guidelines: { examples: ["office meeting", "soldiers on mission", "doctor-patient"], counterexamples: ["coworkers who are also friends (tag both)"] }, sensitivity: low }
+            isolation: { description: "Character alone or emotionally isolated", guidelines: { examples: ["solo scene", "character excluded from group", "solitary confinement"], counterexamples: ["character briefly alone between group scenes"] }, sensitivity: low }
+
+    violence_level:
+      description: "Degree of violent content in the scene"
+      categories:
+        severity:
+          tags:
+            none: { description: "No violence or threat of violence", guidelines: { examples: ["dialogue scene", "comedy sketch", "nature documentary"], counterexamples: [] }, sensitivity: medium }
+            implied: { description: "Violence suggested but not shown", guidelines: { examples: ["camera cuts away before impact", "sound effects only", "aftermath shown"], counterexamples: ["verbal threat without implication of action"] }, sensitivity: medium }
+            mild: { description: "Minor physical conflict with minimal consequence", guidelines: { examples: ["cartoon violence", "schoolyard push", "slap"], counterexamples: ["intense but non-contact argument"] }, sensitivity: medium }
+            moderate: { description: "Clear physical violence with visible consequences", guidelines: { examples: ["fistfight with bruising", "gunfire exchange without graphic wounds", "sword combat"], counterexamples: ["war documentary narration without footage"] }, sensitivity: high }
+            graphic: { description: "Detailed depiction of violence with blood or injury", guidelines: { examples: ["visible wounds", "realistic combat injuries", "torture scene"], counterexamples: ["stylized cartoon gore"] }, sensitivity: high }
+            extreme: { description: "Prolonged, realistic, gratuitous violent content", guidelines: { examples: ["extended torture", "mass casualty depiction", "graphic war footage"], counterexamples: ["brief flash of graphic content"] }, sensitivity: high }
+
+    intimacy_level:
+      description: "Degree of sexual or intimate content"
+      categories:
+        severity:
+          tags:
+            none: { description: "No intimate or sexual content", guidelines: { examples: ["business meeting", "action scene", "children playing"], counterexamples: [] }, sensitivity: medium }
+            mild: { description: "Brief kiss, hand-holding, mild flirtation", guidelines: { examples: ["peck on cheek", "holding hands", "flirtatious dialogue"], counterexamples: ["hug between friends"] }, sensitivity: medium }
+            moderate: { description: "Extended kissing, partial undressing, implied intimacy", guidelines: { examples: ["make-out scene", "morning-after implication", "suggestive dancing"], counterexamples: ["changing clothes non-sexually"] }, sensitivity: high }
+            explicit: { description: "Nudity or sexual activity depicted", guidelines: { examples: ["sex scene with nudity", "strip club scene", "explicit sexual dialogue"], counterexamples: ["non-sexual nudity (medical, artistic)"] }, sensitivity: high }
+
+    plot_motifs:
+      description: "Narrative patterns and storytelling elements"
+      categories:
+        narrative:
+          tags:
+            quest: { description: "Characters pursuing a specific goal or object", guidelines: { examples: ["treasure hunt", "search for missing person", "journey to destination"], counterexamples: ["aimless wandering"] }, sensitivity: low }
+            betrayal: { description: "Trust broken between characters", guidelines: { examples: ["double agent revealed", "affair discovered", "backstabbing ally"], counterexamples: ["misunderstanding resolved quickly"] }, sensitivity: low }
+            redemption: { description: "Character seeking or achieving moral recovery", guidelines: { examples: ["villain turns good", "addict gets sober", "making amends"], counterexamples: ["character just feeling guilty"] }, sensitivity: low }
+            revelation: { description: "Major information revealed to characters or audience", guidelines: { examples: ["plot twist", "secret identity exposed", "hidden truth uncovered"], counterexamples: ["minor new information"] }, sensitivity: low }
+            sacrifice: { description: "Character gives up something important for others", guidelines: { examples: ["heroic death", "giving up dream for family", "taking blame for another"], counterexamples: ["minor inconvenience for others"] }, sensitivity: low }
+            transformation: { description: "Character undergoes significant change", guidelines: { examples: ["coming of age moment", "physical transformation", "worldview shift"], counterexamples: ["costume change"] }, sensitivity: low }
+            flashback: { description: "Scene depicts past events", guidelines: { examples: ["memory sequence", "historical context scene", "childhood recollection"], counterexamples: ["character merely talking about the past"] }, sensitivity: low }
+            dream_sequence: { description: "Scene occurs in dream, hallucination, or imagination", guidelines: { examples: ["nightmare", "daydream", "drug-induced vision"], counterexamples: ["surreal but real scene"] }, sensitivity: low }
+
+    spoiler_safe_hooks:
+      description: "Intriguing elements that can be surfaced without spoiling plot"
+      categories:
+        hooks:
+          tags:
+            stunning_visuals: { description: "Visually spectacular or unique cinematography", guidelines: { examples: ["epic landscape shot", "innovative camera work", "beautiful animation"], counterexamples: ["standard establishing shot"] }, sensitivity: low }
+            iconic_moment: { description: "Memorable scene likely to become cultural reference", guidelines: { examples: ["quotable dialogue", "signature character moment", "iconic pose/shot"], counterexamples: ["generic action beat"] }, sensitivity: low }
+            emotional_peak: { description: "High emotional intensity suitable for promotion", guidelines: { examples: ["tearful reunion", "triumphant victory", "heartbreaking farewell"], counterexamples: ["spoiler-dependent emotional payoff"] }, sensitivity: low }
+            ensemble_chemistry: { description: "Notable group dynamic or character interaction", guidelines: { examples: ["team banter", "unexpected alliance", "group celebration"], counterexamples: ["solo character scene"] }, sensitivity: low }
+            cliffhanger: { description: "Unresolved tension that drives curiosity", guidelines: { examples: ["episode-ending twist", "unanswered question", "character in peril"], counterexamples: ["resolved minor tension"] }, sensitivity: low }
+
+    audience_descriptors:
+      description: "Audience-relevant content characteristics"
+      categories:
+        appeal:
+          tags:
+            feel_good: { description: "Uplifting content that leaves viewers feeling positive", guidelines: { examples: ["underdog success story", "community coming together", "heartwarming resolution"], counterexamples: ["temporarily feel-good before tragic twist"] }, sensitivity: low }
+            thought_provoking: { description: "Content that challenges perspectives or invites reflection", guidelines: { examples: ["moral dilemma", "philosophical dialogue", "social commentary"], counterexamples: ["simple puzzle or mystery"] }, sensitivity: low }
+            edge_of_seat: { description: "Highly engaging, can't-look-away content", guidelines: { examples: ["high-stakes negotiation", "ticking bomb scenario", "sports final moments"], counterexamples: ["mildly interesting plot development"] }, sensitivity: low }
+            binge_worthy: { description: "Strong narrative momentum driving continued viewing", guidelines: { examples: ["multiple cliffhangers", "rapid plot progression", "interlocking storylines"], counterexamples: ["standalone episode with resolution"] }, sensitivity: low }
+            family_friendly: { description: "Appropriate and enjoyable for all ages", guidelines: { examples: ["animated adventure", "nature show", "gentle comedy"], counterexamples: ["kids show with hidden adult humor"] }, sensitivity: low }
+            cult_classic_potential: { description: "Niche appeal likely to develop devoted following", guidelines: { examples: ["quirky unique style", "subversive genre play", "memorable oddball characters"], counterexamples: ["mainstream crowd-pleaser"] }, sensitivity: low }
+
+    brand_safety:
+      description: "Content safety for advertising and partnerships"
+      categories:
+        risk:
+          tags:
+            brand_safe: { description: "Content safe for all advertisers", guidelines: { examples: ["family comedy", "nature documentary", "cooking show"], counterexamples: [] }, sensitivity: high }
+            moderate_risk: { description: "Some advertisers may want to avoid", guidelines: { examples: ["mild violence", "mature themes", "controversial topics"], counterexamples: [] }, sensitivity: high }
+            high_risk: { description: "Most mainstream advertisers would avoid", guidelines: { examples: ["graphic violence", "explicit content", "hate speech depiction"], counterexamples: [] }, sensitivity: high }
+            restricted: { description: "Unsuitable for advertising placement", guidelines: { examples: ["extreme violence", "explicit sexual content", "glorification of illegal activity"], counterexamples: [] }, sensitivity: high }
+        flags:
+          tags:
+            drug_use: { description: "Depiction of drug or substance use", guidelines: { examples: ["character using drugs", "drug deal scene", "intoxication"], counterexamples: ["prescription medication", "coffee/alcohol in passing"] }, sensitivity: high }
+            hate_speech: { description: "Discriminatory language or ideology expressed", guidelines: { examples: ["racial slurs", "extremist rhetoric", "discriminatory dialogue"], counterexamples: ["character confronting hate speech"] }, sensitivity: high }
+            self_harm: { description: "Depiction or discussion of self-harm", guidelines: { examples: ["suicide attempt", "self-injury", "eating disorder behavior"], counterexamples: ["character discussing past struggles in recovery context"] }, sensitivity: high }
+            misinformation_risk: { description: "Content that could be mistaken for factual claims", guidelines: { examples: ["conspiracy theory presented favorably", "pseudo-science as fact"], counterexamples: ["clearly fictional technology"] }, sensitivity: high }
+
+    localization_sensitive:
+      description: "Concepts that may be interpreted differently across regions"
+      categories:
+        cultural:
+          tags:
+            religious_content: { description: "Religious themes, symbols, or practices depicted", guidelines: { examples: ["prayer scene", "religious ceremony", "theological debate"], counterexamples: ["background church building"] }, sensitivity: high }
+            political_content: { description: "Political themes or real-world political references", guidelines: { examples: ["election campaign", "protest scene", "government criticism"], counterexamples: ["fictional government in fantasy setting"] }, sensitivity: high }
+            culturally_specific_humor: { description: "Humor that relies on cultural context", guidelines: { examples: ["region-specific references", "language puns", "cultural stereotype humor"], counterexamples: ["universal physical comedy"] }, sensitivity: medium }
+            taboo_by_region: { description: "Content acceptable in some regions but taboo in others", guidelines: { examples: ["alcohol consumption", "gambling", "LGBTQ+ themes", "pork consumption"], counterexamples: [] }, sensitivity: high }
+            historical_sensitivity: { description: "References to historically sensitive events or periods", guidelines: { examples: ["colonialism depiction", "slavery reference", "genocide mention"], counterexamples: ["general historical setting without sensitive event"] }, sensitivity: high }

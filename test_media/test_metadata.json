@@ -1,0 +1,14 @@
+{
+    "title_id": "tt_bbb_001",
+    "title": "Big Buck Bunny",
+    "genre": ["animation", "comedy"],
+    "maturity_rating": "G",
+    "synopsis": "A giant but gentle bunny discovers that his peaceful meadow is being threatened by three bullying rodents.",
+    "logline": "A gentle giant faces nature's smallest bullies.",
+    "cast": ["Bunny", "Frank", "Rinky", "Gimera"],
+    "director": "Sacha Goedegebure",
+    "release_year": 2008,
+    "runtime_min": 10,
+    "language": "en",
+    "country": "NL"
+}

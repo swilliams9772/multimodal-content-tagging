@@ -11,6 +11,14 @@ weak_labels:
       high: ["sex", "naked", "nude"]
       medium: ["kiss", "embrace", "romantic", "love scene"]
       low: ["flirt", "date", "attraction"]
+    emotional_tone:
+      high: ["sobbing", "crying", "screaming", "wailing", "heartbroken", "devastated"]
+      medium: ["tears", "weeping", "emotional", "grief", "mourning", "tender", "longing"]
+      low: ["sad", "upset", "worried", "anxious", "melancholy", "nostalgic", "bittersweet"]
+    pace_intensity:
+      high: ["explosion", "chase", "running", "gunfire", "crash", "panic", "DON'T MOVE"]
+      medium: ["tense", "suspense", "confrontation", "threat", "danger", "urgent"]
+      low: ["slow", "quiet", "contemplative", "silence", "peaceful", "calm"]
     profanity:
       keywords: ["fuck", "shit", "damn", "hell", "ass", "bitch"]
 

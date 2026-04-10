@@ -61,11 +61,14 @@ def load_metadata_csv(path: str | Path) -> list[TitleMetadata]:
 
 def _normalize(raw: dict[str, Any]) -> TitleMetadata:
     """Normalize a raw metadata dict into a TitleMetadata object."""
-    missing = REQUIRED_FIELDS - set(raw.keys())
+    present = set(raw.keys())
+    if "genres" in present:
+        present.add("genre")
+    missing = REQUIRED_FIELDS - present
     if missing:
         logger.warning("Metadata missing required fields %s for %s", missing, raw.get("title_id"))
 
-    genre = raw.get("genre", [])
+    genre = raw.get("genre") or raw.get("genres", [])
     if isinstance(genre, str):
         genre = [g.strip() for g in genre.split(",")]
 
@@ -86,7 +89,7 @@ def _normalize(raw: dict[str, Any]) -> TitleMetadata:
         cast=cast,
         director=str(raw.get("director", "")),
         release_year=_safe_int(raw.get("release_year")),
-        runtime_min=_safe_float(raw.get("runtime_min")),
+        runtime_min=_safe_float(raw.get("runtime_min") or raw.get("runtime_minutes")),
         language=str(raw.get("language", "")),
         country=str(raw.get("country", "")),
         production_company=str(raw.get("production_company", "")),
